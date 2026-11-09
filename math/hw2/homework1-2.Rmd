@@ -1,0 +1,160 @@
+---
+title: "Homework 1"
+author: "Group 11: Richard Takacs, Madalina Braghis, Semen Borisov"
+date: ""
+output:
+  pdf_document:
+    latex_engine: xelatex
+header-includes:
+  - \usepackage{amsmath}
+  - \usepackage{amssymb}
+---
+
+## Ex. 1
+
+The claim is that if $x$ can be written as a combination of the $x_i$, that combination is the only one. Suppose $x$ has two representations:
+$$x = \sum_{i=1}^k \alpha_i x_i \quad x= \sum_{i=1}^k \beta_i x_i$$
+
+Both sums equal $x$, so subtracting them gives $x - x = 0$:
+
+$$0 = x-x = \sum_{i=1}^k \alpha_i x_i - \sum_{i=1}^k \beta_i x_i =  \sum_{i=1}^k (\alpha_i - \beta_i)\, x_i = 0$$
+
+Now we use independence: for linearly independent $x_1, \dots, x_k$, the only way a combination of them equals zero is if every coefficient is zero. Here the coefficients are $(\alpha_i - \beta_i)$, so
+
+$$\alpha_i - \beta_i = 0 \implies \alpha_i = \beta_i \quad \text{for all } i.$$
+
+## Ex. 2
+
+### a)
+
+The elements of $V$ are functions, so we work inside the vector space of all functions $[-\pi, \pi] \to \mathbb{R}$ (the outputs are all in $\mathbb{R}$, which is closed under addition and multiplication). $V$ is the subset of those functions having the formula $a\sin(x) + b\cos(2x)$, so it is enough to check the three subspace conditions and $V$ inherits the rest from the larger space.
+
+Condition 1 (zero vector): the zero vector here is the zero function. Taking $a = b = 0$ gives $0\cdot\sin(x) + 0\cdot\cos(2x) = 0$, so the zero function is in $V$.
+
+Condition 2 (closed under addition):
+
+$$
+\begin{aligned}
+(f+g)(x) &= [a_1 \sin(x) + b_1 \cos(2x)] + [a_2 \sin(x) + b_2 \cos(2x)]\\
+&= (a_1 + a_2) \sin(x) + (b_1 + b_2) \cos(2x)
+\end{aligned}
+$$
+
+This is again of the form $a\sin(x) + b\cos(2x)$ (new coefficients $a_1 + a_2$ and $b_1 + b_2$), so $f + g \in V$.
+
+Condition 3 (closed under scalar multiplication):
+
+$$
+\begin{aligned}
+(\alpha f)(x) &= \alpha f(x) \\
+&= \alpha (a \sin(x) + b \cos(2x)) \\
+&= (\alpha a) \sin(x) + (\alpha b) \cos(2x)
+\end{aligned}
+$$
+
+Here again of the required form so $\alpha f \in V$.
+
+Conditions 2 and 3 can be merged into a single check $\alpha u + \beta v \in V$ for all $u, v \in V$ and $\alpha, \beta \in \mathbb{R}$; setting $\alpha = \beta = 1$ gives condition 2 and $\beta = 0$ gives condition 3. 
+
+Since all 3 conditions hold, $V$ is a vector space.
+
+Then we have to show $\mathcal{B} = \{f_1, f_2\} = \{\sin(x), \cos(2x)\}$ is a basis: it must span $V$ and be linearly independent.
+
+By definition every element of $V$ is $a\sin(x) + b\cos(2x) = a f_1 + b f_2$, so $f_1, f_2$ generate/span $V$.
+
+Linear independence: intuitively $\sin(x)$ and $\cos(2x)$ are different functions, neither is a scalar multiple of the other ($\cos(2x) = \lambda \sin(x)$ for all $x$ would give $1 = \lambda \cdot 0$ at $x = 0$, impossible) so they are independent. Otherwise we could also suppose
+$$a \sin(x) + b \cos(2x) = 0 \quad \text{for all } x \in [-\pi, \pi].$$
+Since this holds for every $x$, we can plug in any values that are convenient:
+
+$$x = 0 \implies a(0) + b(1) = 0 \implies b = 0$$
+$$x = \tfrac{\pi}{2} \implies a(1) + b(-1) = 0 \implies a - b = 0$$
+
+From the first we get $b = 0$; putting into the second gives $a - 0 = 0$, so $a = 0$; the only solution is $a = b = 0$, therefore $f_1, f_2$ are linearly independent.
+
+Spanning and independent so $\mathcal{B} = \{f_1, f_2\}$ is a basis. Since it has two elements,
+
+$$\dim(V) = 2.$$
+
+
+### b)
+
+$T f(x) = f''(x) - 2 f(x)$. To get the matrix of $T$ in the basis $\mathcal{B}$ we have toapply $T$ to each basis vector and write the result back in terms of $f_1, f_2$.
+
+$f_1 = sin(x) \quad f_1' = cos(x) \quad f_1'' = -\sin(x)$, and for $f_2 = cos(2x)$, $f_2' = -2\sin(2x)$, so $f_2'' = -4\cos(2x)$. Then
+
+$$T f_1(x) = -\sin(x) - 2\sin(x) = -3\sin(x) = -3 f_1(x) + 0f_2(x)$$
+
+$$T f_2(x) = -4\cos(2x) - 2\cos(2x) = -6\cos(2x) = -6 f_2(x) + 0f_1(x)$$
+
+So $f_1 \mapsto (-3, 0)^t$ and $f_2 \mapsto (0, -6)^t$ giving
+
+$$\begin{pmatrix} -3 & 0 \\ 0 & -6 \end{pmatrix}$$
+
+## Ex. 3
+
+### a)
+
+Let $x_1 = \begin{pmatrix} -1 \\ -1 \end{pmatrix}$, $x_2 = \begin{pmatrix} -1 \\ 1 \end{pmatrix}$.
+
+In $\mathbb{R}^n$, any $n$ linearly independent vectors form a basis so we have to check that $x_1, x_2$ are independent.
+
+$$X = \begin{pmatrix} -1 & -1 \\ -1 & 1 \end{pmatrix}, \quad \det(X) = (-1)(1) - (-1)(-1) = -2 \ne 0$$
+
+Since $\det(X) \ne 0$, the columns are linearly independent, and $\dim(\mathbb{R}^2) = 2$, so $x_1, x_2$ form a basis of $\mathbb{R}^2$.
+
+### b)
+
+For $e_1$, $\begin{pmatrix} 1 \\ 0 \end{pmatrix} = a \begin{pmatrix} -1 \\ -1 \end{pmatrix} + b \begin{pmatrix} -1 \\ 1 \end{pmatrix} = \begin{pmatrix} -a-b \\ -a+b \end{pmatrix}$
+
+Solving the system
+
+$$
+-a - b = 1 \quad -a + b = 0 \implies a = b
+$$
+
+So $-a - a = 1 \implies a = -1/2 = b \implies e_1 = -\tfrac{1}{2} x_1 - \tfrac{1}{2} x_2$
+
+For $e_2$, $\begin{pmatrix} 0 \\ 1 \end{pmatrix} = a \begin{pmatrix} -1 \\ -1 \end{pmatrix} + b \begin{pmatrix} -1 \\ 1 \end{pmatrix} = \begin{pmatrix} -a-b \\ -a+b \end{pmatrix}$
+
+$$-a + b = 1 \quad -a - b = 0 \implies b = -a$$
+
+So $-a + b = 1 \implies b = 1/2, a = -1/2 \implies e_2 = -\tfrac{1}{2} x_1 + \tfrac{1}{2} x_2$
+
+
+## Ex. 4
+
+For each set we use the three subspace conditions.
+
+### a)
+
+$$M_1 = \{(x_1, x_2)^t \in \mathbb{R}^2 : x_1 + x_2 = 0\}$$
+
+Condition 1: $(0,0)$ satisfies $0 + 0 = 0$, so $0 \in M_1$.
+
+Condition 2: let $u, v \in M_1$, so $u_1 + u_2 = 0$ and $v_1 + v_2 = 0$. Then $u + v = (u_1 + v_1, u_2 + v_2)$, and
+$$(u_1 + v_1) + (u_2 + v_2) = (u_1 + u_2) + (v_1 + v_2) = 0 + 0 = 0,$$
+so $u + v \in M_1$.
+
+Condition 3: for $u \in M_1$ and $\alpha \in \mathbb{R}$, $\alpha u = (\alpha u_1, \alpha u_2)$, and
+$$\alpha u_1 + \alpha u_2 = \alpha(u_1 + u_2) = \alpha \cdot 0 = 0 \implies \alpha u \in M_1.$$
+
+$M_1$ - Yes.
+
+### b)
+
+$$M_2 = \{(x_1, x_2)^t \in \mathbb{R}^2 : x_1 + x_2 = 1\}$$
+
+Condition 1 fails: for $(0,0)$ we have $0 + 0 = 0 \ne 1$, so $0 \notin M_2$; a subspace must contain the zero vector.
+
+$M_2$ - No.
+
+### c)
+
+$$M_3 = \{\text{polynomials of degree} \le 3 : f(1) = 0\}$$
+$$V = \{\text{all polynomials of degree} \le 3\}$$
+
+- $f \equiv 0 \implies f(1) = 0 \implies f \in M_3$
+- If $f, g \in M_3$ (so $f(1) = 0$, $g(1) = 0$), then $(f+g)(1) = f(1) + g(1) = 0 + 0 = 0 \implies f + g \in M_3$
+- $f \in M_3$, $\alpha \in \mathbb{R}$: $(\alpha f)(1) = \alpha f(1) = \alpha \cdot 0 = 0 \implies \alpha f \in M_3$
+
+$M_3$ - Yes.

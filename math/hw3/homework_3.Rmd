@@ -1,0 +1,116 @@
+---
+title: "Homework 3"
+author: "Group 11: Richard Takacs, Madalina Braghis, Semen Borisov"
+date: ""
+output:
+  pdf_document:
+    latex_engine: xelatex
+header-includes:
+  - \usepackage{amsmath}
+  - \usepackage{amssymb}
+---
+
+## Ex 1
+ 
+**a)**
+
+If $\ker A = \{0\}$ and $Ax_1=b=Ax_2$, then $A(x_1 - x_2) = 0, $x_1 - x_2 \in \ker A = \{0\}$, therefore $x_1 = x_2$. Thereofre $Ax$ has one solution only.
+
+For $f: \mathbb{R}^n \to \mathbb{R}^m$, $\dim(\ker f) + \dim(\operatorname{im} f) = n$. Since $\dim(\ker f) = 0$, $\dim(\operatorname{im} f) = n$.
+
+### b)
+
+$$A = \begin{pmatrix} 1 & 2 & 2 & -1 \\ -1 & 3 & 1 & 0 \end{pmatrix}, \quad b = \begin{pmatrix} 4 \\ 4 \end{pmatrix}$$
+Via row reduction by $R_2 + R_1 \rightarrow R_2$
+
+$$\begin{pmatrix} 1 & 2 & 2 & -1 \\ 0 & 5 & 3 & -1 \end{pmatrix} \land \begin{pmatrix} 4 \\ 8 \end{pmatrix}$$  
+
+$x_1+2x_2+2x_3-x_4=4$
+
+$5x_2+3x_3-x_4=8$
+
+We have the two pivots be $x_1, x_2$, which means $x_3, x_4$ are free.
+
+$$x_2 = \frac{8 - 3 x_3 + x_4}{5}$$
+$$x_1 = 4 - 2x_2 - 2 x_3 + x_4 = \frac{4 - 4s + 3t}{5}$$
+So the full solution set is
+$$x = \begin{pmatrix} 4/5 \\ 8/5 \\ 0 \\ 0 \end{pmatrix} + \begin{pmatrix} -4/5 \\ -3/5 \\ 1 \\ 0 \end{pmatrix} x_3 + \begin{pmatrix} 3/5 \\ 1/5 \\ 0 \\ 1 \end{pmatrix} x_4$$
+
+Since $rank(A)=2$, $dim(ker(A)) = n − rank(A)$, $dim(ker) = 2$.
+
+Since $\ker A \ne \{0\}$, f is not injective.
+
+The codomain's dimension is m. $dim(ker(A)) = dim(m)$, therefore f is surjective.
+
+## Ex 2
+
+$$I_\lambda(v)(x) = \int_0^x v(t)\,dt + \lambda v(x)$$
+
+**a)**
+
+$$I(v_1)(x) = \int_0^x 1\,dt + \lambda \cdot 1 = x + \lambda \rightarrow \, w_2 +\lambda w_1$$
+$$I(v_2)(x) = \int_0^x t\,dt + \lambda x = \frac{x^2}{2} + \lambda x = \tfrac{1}{2}\ w_2^2 + \lambda\, w_2 $$
+
+**b)**
+
+Since $\tfrac{1}{2}\ w_2^2 = \frac{1}{2} w^3$, we get
+
+$$A = \begin{pmatrix} \lambda & 0 \\ 1 & \lambda \\ 0 & 1/2 \end{pmatrix}$$
+
+## Ex 3
+
+Suppose $\langle x_1, y\rangle = \langle x_2, y \rangle$ for all $y \in V$. Therefore, $\langle x_1, y\rangle - \langle x_2, y \rangle = 0 \rightarrow \langle x_1 - x_2, y \rangle = 0 \quad \text{for all } y \in V$.
+
+Since this holds for all y as per our starting assumption, we can choose an arbitrary $y$ to verify.$y = x_1 - x_2$
+
+Therefore, $\langle x_1 - x_2,\ x_1 - x_2 \rangle = 0.$
+
+The inner product is positive definite, the above equation holds true iff $x_1 - x_2 = 0 \implies x_1 = x_2$
+
+## Ex 4
+
+**a)**
+
+$x^tAy$ results in a matrix of $1\times1$ because $(1\times n)\times (n\times n) \times (n \times 1)$
+
+$x^tAy = (x^tAy)^t = y^tA^tx = y^tAx$
+
+Since $A$ is symmetric, $y^tA^tx = y^tAx$. Therefore, $x^tAy = y^tAx$
+
+**b)**
+
+If $A$  positive definite ($x^tAx > 0$ for all $x \ne 0$). Define $\langle x,y \rangle = x^tAy$. We check the inner product axioms.
+
+We will check the 3 axioms. Definition 60 from slides.
+
+- Positive definiteness: $\langle x,x\rangle = x^tAx > 0$ for all $x \ne 0$. True by assumptions in task.
+
+- Symmetry: By the assumptions and by part a), $x^tAy = y^tAx \implies \langle x,y\rangle = \langle y,x\rangle$
+
+- Bilinearity: for $x_1,x_2,y \in \mathbb{R}^n, \alpha,\beta \in \mathbb{R}$,
+$$\langle \alpha x_1 + \beta x_2, y\rangle = (\alpha x_1 + \beta x_2)^t A y = \alpha x_1^tAy + \beta x_2^tAy$$
+Since we know that in this exercise $x_1^tAy = \langle x, y \rangle$, $\alpha\langle x_1,y\rangle + \beta \langle x_2,y\rangle$
+
+Without loss of generality, $\langle x, y + z\rangle = \langle x, y \rangle + \langle x, z\rangle$ and  $\langle x, αy \rangle = α\langle x, y \rangle$ also holds, accordingly.
+
+
+All axioms hold.
+
+## Ex 5
+
+$$f'(x) = a x^{a-1}e^{-bx} - b x^a e^{-bx} = (a - bx)x^{a-1}e^{-bx}$$
+Since $a,b>0$,
+
+
+$$\lim_{x \to \infty} x^a e^{-bx} = 0.$$
+
+For $x>=0$, $x^{a-1}e^{-bx}>0$, the $f'(x)$ is determined by the sign of $(a-bx)$:
+
+- $0 < x < a/b \implies f'(x) > 0$
+- $x > a/b \implies f'(x) < 0$
+
+That means that $x^* = a/b$ is a local and global maximum, graphing the functions also make it easy to notice.
+
+$$f(a/b) = \left(\frac{a}{b}\right)^a e^{-a}.$$
+
+$f(0) = 0$ (since $a>0$), and $f(x) > 0$ for all $x>0$. Since $f$ increases on $(0, \frac{a}{b})$ and decreases to 0 on $(\frac{a}{b}, \infty)$, $f(0)=0$ is the global minimum on $[0,\infty)$.

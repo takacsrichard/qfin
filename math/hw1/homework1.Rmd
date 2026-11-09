@@ -1,0 +1,143 @@
+---
+title: "Homework 1"
+author: "Group 11: Richard Takacs, Madalina Braghis, Semen Borisov"
+date: ""
+output:
+  pdf_document:
+    latex_engine: xelatex
+header-includes:
+  - \usepackage{amsmath}
+  - \usepackage{amssymb}
+---
+
+## Ex. 1
+
+Suppose $x = \sum_{i=1}^k \alpha_i x_i = \sum_{i=1}^k \beta_i x_i$
+
+$$\sum_{i=1}^k (\alpha_i - \beta_i) = 0$$
+
+Since $x_i$ are linearly independent for $1 \le i \le k$, to have a combination of them equal zero is to have all coefficients be zero. Therefore, $\alpha_i - \beta_i = 0 \implies \alpha_i = \beta_i$
+
+## Ex. x
+
+### a,
+
+Condition 1: zero function $\in V$, if $a = b = 0$
+
+Condition 2:
+
+$$
+\begin{aligned}
+(f+g)(x) &= [a_1 \sin(x) + b_1 \cos(2x)] + [a_2 \sin(x) + b_2 \cos(2x)]\\
+&= (a_1 + a_2) \sin(x) + (b_1 + b_2) \cos(2x)
+\end{aligned}
+$$
+
+Condition 3:
+
+$$
+\begin{aligned}
+(\alpha f)(x) &= \alpha f(x) \\
+&= \alpha (a \sin(x) + b \cos(2x)) \\
+&= (\alpha a) \sin(x) + (\alpha b) \cos(2x)
+\end{aligned}
+$$
+
+Since all 3 conditions hold, $V$ is a vector space
+
+$\dim(V) = 2$
+
+To determine linear independence, $a \sin(x) + b \cos(2x) = 0 \text{ for all } x \in [-\pi, \pi]$.
+
+Let's evaluate at specific $x$ values to isolate $a$ and $b$: $x = 0, x = \pi/4$
+
+$$x = 0 \implies a(0) + b(1) \implies b = 0$$
+$$x = \pi/4 \implies a(\sqrt{2}/2) + 0\cdot(0) \implies a = 0$$
+
+Hence $f_1$ and $f_2$ are linearly independent
+
+$$\therefore \; \mathcal{B} = \{f_1(x), f_2(x)\}$$
+
+### b,
+
+$$T f_1(x) = -\sin(x) - 2\sin(x) = -3 f_1(x)$$
+
+$$T f_2(x) = -4\cos(2x) - 2\cos(2x) = -6 f_2(x)$$
+
+Therefore, the matrix representation of $T$ w.r.t. $\mathcal{B}$ can be written as
+
+$$\begin{pmatrix} -3 & 0 \\ 0 & -6 \end{pmatrix}$$
+
+## Ex. 3
+
+### a,
+
+Let $x_1 = \begin{pmatrix} -1 \\ -1 \end{pmatrix}$, $x_2 = \begin{pmatrix} -1 \\ 1 \end{pmatrix}$.
+
+In $\mathbb{R}^n$, any $n$ linearly independent vectors will always form a basis.
+
+$$X = \begin{pmatrix} -1 & -1 \\ -1 & 1 \end{pmatrix}, \quad \det(X) = -2 \ne 0$$
+
+$x_1$ and $x_2$ are linearly independent and $\dim(\mathbb{R}^2) = 2$, so they are a basis of $\mathbb{R}^2$
+
+### b,
+
+For $e_1$, $\begin{pmatrix} 1 \\ 0 \end{pmatrix} = a \begin{pmatrix} -1 \\ -1 \end{pmatrix} + b \begin{pmatrix} -1 \\ 1 \end{pmatrix} = \begin{pmatrix} -a-b \\ -a+b \end{pmatrix}$
+
+$$
+\begin{aligned}
+-a - b &= 1 \\
+-a + b &= 0 \implies a = b
+\end{aligned}
+$$
+
+Hence $-a - a = 1 \implies a = -1/2 = b \implies e_1 = -\tfrac{1}{2} x_1 - \tfrac{1}{2} x_2$
+
+For $e_2$, $\begin{pmatrix} 0 \\ 1 \end{pmatrix} = a \begin{pmatrix} -1 \\ -1 \end{pmatrix} + b \begin{pmatrix} -1 \\ 1 \end{pmatrix} = \begin{pmatrix} -a-b \\ -a+b \end{pmatrix}$
+
+$$
+\begin{aligned}
+-a + b &= 1 \\
+-a - b &= 0 \implies b = -a
+\end{aligned}
+$$
+
+Hence $-a + b = 1 \implies b = 1/2, a = -1/2 \implies e_2 = -\tfrac{1}{2} x_1 + \tfrac{1}{2} x_2$
+
+## Ex. 4
+
+### a,
+
+$$M_1 = \{(x_1, x_2)^t \in \mathbb{R}^2 : x_1 + x_2 = 0\}$$
+
+Checking the 3 conditions:
+
+Condition 1: Since $0 + 0 = 0$, true
+
+Condition 2: Since $0 + 0 = 0$, if $u(\dots) = 0$ and $v(\dots) = 0 \implies u(\dots)$ and $v(\dots) \in M_1 \implies u + v \in M_1$
+
+Condition 3: For $u \in M_1$
+
+- $\alpha \in \mathbb{R}$: $\alpha u = (\alpha u_1, \alpha u_2)$
+- $\alpha u_1 + \alpha u_2 = \alpha(u_1 + u_2) = \alpha \cdot 0 = 0 \implies \alpha u \in M_1$.
+
+$M_1$ is a subspace of $V$
+
+### b,
+
+$$M_2 = \{(x_1, x_2)^t \in \mathbb{R}^2 : x_1 + x_2 = 1\}$$
+
+First condition already fails, since $0 + 0 \ne 1 \implies M_2 \not\subseteq V$
+
+$M_2$ is not a subspace of $V$
+
+### c,
+
+$$M_3 = \{\text{polynomials of degree} \le 3 : f(1) = 0\}$$
+$$V = \{\text{all polynomials of degree} \le 3\}$$
+
+- $f \equiv 0 \implies f(1) = 0 \implies f \in M_3$
+- If $f, g \in M_3$ and $f(1) = 0$, $g(1) = 0$, then $(f+g)(1) = f(1) + g(1) = 0 + 0 = 0 \implies f + g \in M_3$
+- $f \in M_3$, $\alpha \in \mathbb{R}$: $(\alpha f)(1) = \alpha f(1) = \alpha \cdot 0 = 0 \implies \alpha f \in M_3$
+
+$M_3$ is a subspace of $V$
