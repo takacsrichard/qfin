@@ -143,7 +143,6 @@ hw163 <- function(p) {
   y <- p[2]
   2*x^3-3*x^2-6*x*y*(x-y-1)
 }
-curve(hw163)
 # c
 x <- seq(-2, 2, length.out=100)
 y <- seq(-2, 2, length.out=100)
