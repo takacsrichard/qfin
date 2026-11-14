@@ -1,0 +1,118 @@
+---
+title: "Homework 6"
+author: "Group 11: Richard Takacs, Madalina Braghis, Semen Borisov"
+date: ""
+output:
+  pdf_document:
+    latex_engine: xelatex
+header-includes:
+  - \usepackage{amsmath}
+  - \usepackage{amssymb}
+  - \usepackage{tikz}
+---
+
+## Ex 1
+
+#### a)
+
+Using De Morgan's, $\left(\bigcap_{i\in\mathbb{N}} A_i\right)^c = \bigcup_{i\in\mathbb{N}} A_i^c$
+
+Since $A_i$ is closed, $A_i^c$ is open. A union of open sets is open, $\bigcup_{i\in\mathbb{N}} A_i^c$ is open. Therefore its complement $\bigcap_{i\in\mathbb{N}} A_i$ is closed.
+
+#### b)
+
+$$(A_1 \cup \dots \cup A_m)^c = A_1^c \cap \dots \cap A_m^c$$
+
+$A_i^c$ is open, a finite intersection of open sets is open, so $A_1^c \cap \dots \cap A_m^c$ is open. Therefore $A_1 \cup \dots \cup A_m$ is closed.
+
+For infinite intersections: Let $A_n = [1/n,\ 1]$ which is closed for every $n \in \mathbb{N}$. Then $\bigcup_{n\in\mathbb{N}} A_n = (0,1]$ which is not closed.
+
+## Ex 2
+
+#### a)
+
+$A = \{x \in \mathbb{R}^n : x_i > 0 \text{ for all } i\}$ is open. For any $x \in A$, , for every $x_i > 0$, $x$ has a positive distance from each coordinate hyperplane $x_i = 0$. Therefore, we can choose a sufficiently small $\varepsilon > 0$ such that the open ball $B_\varepsilon(x)$ does not touch or cross any of these hyperplanes. Hence $B_\varepsilon(x) \subseteq A$. Since this holds for every $x \in A$, the set $A$ is open.
+
+
+$A = \{x \in \mathbb{R}^n : \|x-(1,\dots,1)^t\| \le 2\}$ is not open. Its boundary points $\|x-(1,\dots,1)^t\| = 2$, belong to $A$, but every ball around them contains points outside $A$
+
+####  b)
+
+$A = \{x\in\mathbb{R}^2 : \|x\| \le 2\} \setminus \{(0,0)^t\}$ is not closed, as $x_n = (1/n, 0) \in A \rightarrow (0,0)^t \notin A$, so $A$ does not contain all its limit points.
+
+$A = \{x \in \mathbb{R}^2 : \|x\| \ge 2\}$ is closed because it is the preimage of $f^{-1}([2,\infty))$, which is closed
+
+<!-- ai generated tikz code -->
+```{=latex}
+\newcommand{\axes}{%
+  \draw[->, gray] (-3.7,0) -- (3.7,0) node[right] {\scriptsize $x_1$};
+  \draw[->, gray] (0,-3.7) -- (0,3.7) node[above] {\scriptsize $x_2$};
+  \foreach \i in {1,2,3} {
+    \draw[gray] (\i,0.08) -- (\i,-0.08) node[below] {\scriptsize $\i$};
+    \draw[gray] (0.08,\i) -- (-0.08,\i) node[left] {\scriptsize $\i$};
+  }
+}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6, >=stealth,
+  set/.style={fill=blue, fill opacity=0.5},
+  closedb/.style={blue!70!black, thick},
+  openb/.style={blue!70!black, thick, dashed}]
+
+%---------------- a) ----------------
+\begin{scope}[shift={(0,0)}]
+  \fill[set] (0,0) rectangle (3.6,3.6);
+  \axes
+  \draw[openb] (0,0) -- (3.6,0);
+  \draw[openb] (0,0) -- (0,3.6);
+  \node at (1.8,1.8) {$A$};
+  \node at (0,-5) {a)};
+\end{scope}
+
+%---------------- b) ----------------
+\begin{scope}[shift={(9,0)}]
+  \fill[set] (1,1) circle (2);
+  \axes
+  \draw[closedb] (1,1) circle (2);
+  \draw[thin] (1,1) -- (3,1) node[midway, above] {\scriptsize $r=2$};
+  \fill (1,1) circle (2pt) node[above left] {\scriptsize $(1,1)$};
+  \node at (-0.4,2.2) {$A$};
+  \node at (0,-5) {b)};
+\end{scope}
+
+%---------------- c) ----------------
+\begin{scope}[shift={(0,-10)}]
+  \fill[set] (0,0) circle (2);
+  \axes
+  \draw[closedb] (0,0) circle (2);
+  \draw[thin] (0,0) -- (1.414,1.414) node[midway, above left] {\scriptsize $2$};
+  \filldraw[fill=white, draw=blue!70!black, thick] (0,0) circle (3pt);
+  \node[above right] at (0.1,0.1) {\scriptsize $(0,0)\notin A$};
+  \node at (-1,-1) {$A$};
+  \node at (0,-5) {c)};
+\end{scope}
+
+%---------------- d) ----------------
+\begin{scope}[shift={(9,-10)}]
+  \fill[set, even odd rule] (-3.6,-3.6) rectangle (3.6,3.6) (0,0) circle (2);
+  \axes
+  \draw[closedb] (0,0) circle (2);
+  \draw[thin] (0,0) -- (1.414,1.414) node[midway, above left] {\scriptsize $2$};
+  \node at (2.8,2.8) {$A$};
+  \node at (0,-5) {d)};
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+```
+
+
+## Ex 3
+
+$D_1 = [-1,1]^2 \setminus \{(0,0)\}$: for $x_n = (1/n, 0) \in D_1$, $x_n \to (0,0)$, D1 has a sequence which (and all of its subsequences as well) converges to $(0,0) \notin D_1$, hence $D_1$ is not compact.
+
+$D_2 = \mathbb{N}$. In a standard $x_n = n$ case, no subsequence converges. Hence $D_2$ is not compact.
+
+$D_3 = \{x_1,x_2>0,\ x_1+x_2=1\}$: take $x_n = (1/n,\ 1-1/n) \in D_3$ for $n > 1$. Then $x_n \to (0,1)$, and $(0,1) \notin D_3$. Hence $D_3$ is not compact.
+
+$f(x_1,x_2) = x_1^2+x_2^2$ does not attain its minimum on $D_1$, because $\inf f = 0$ as $x \to (0,0)$ and $(0,0) \notin D_1$.
