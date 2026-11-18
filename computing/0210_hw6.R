@@ -1,6 +1,7 @@
 # homework 6
 # richard takacs
 # matr.nr 12313036
+# Exercises 129, 132, 136-140, 143, 149-150, 152, 154, 156, 158-159, 163 
 
 # hw 129
 fp129 <- function(start) {
