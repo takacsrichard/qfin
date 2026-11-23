@@ -1,0 +1,96 @@
+---
+title: "Homework 7"
+author: "Group 11: Richard Takacs, Madalina Braghis, Semen Borisov"
+date: ""
+output:
+  pdf_document:
+    latex_engine: xelatex
+header-includes:
+  - \usepackage{amsmath}
+  - \usepackage{amssymb}
+  - \usepackage{tikz}
+---
+
+## Ex 1
+
+#### a)
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[scale=1.6, >=stealth]
+  \draw[->, gray] (-1.5,0) -- (1.5,0) node[right] {\scriptsize $x$};
+  \draw[->, gray] (0,-0.2) -- (0,2.2) node[above] {\scriptsize $t$};
+  \foreach \i in {-1,1} \draw[gray] (\i,0.03) -- (\i,-0.03) node[below] {\scriptsize $\i$};
+  \fill[blue, fill opacity=0.3, domain=-1:1, variable=\x]
+    (-1,1) -- plot ({\x},{\x*\x}) -- (1,1) -- (1,2) -- (-1,2) -- cycle;
+  \draw[blue!70!black, thick, domain=-1:1, variable=\x, smooth] plot ({\x},{\x*\x});
+
+\end{tikzpicture}
+\end{center}
+```
+
+#### b)
+
+
+$(\Rightarrow)$ Let $X\subset\mathbb{R}^n$ be convex. Suppose $f$ is convex. Let $(x_1,t_1),(x_2,t_2)\in\mathrm{Epi}(f)$ and $\lambda\in[0,1]$, so $t_1\ge f(x_1)$ and $t_2\ge f(x_2)$. Since $X$ is convex, $\lambda x_1+(1-\lambda)x_2\in X$.
+
+$$f(\lambda x_1+(1-\lambda)x_2) \le \lambda f(x_1)+(1-\lambda)f(x_2) \le \lambda t_1+(1-\lambda)t_2 .$$
+Hence $\lambda(x_1,t_1)+(1-\lambda)(x_2,t_2) = (\lambda x_1+(1-\lambda)x_2,\ \lambda t_1+(1-\lambda)t_2)\in\mathrm{Epi}(f)$, so $\mathrm{Epi}(f)$ is convex.
+
+$(\Leftarrow)$ Suppose $\mathrm{Epi}(f)$ is convex. Let $x_1,x_2\in X$ and $\lambda\in[0,1]$. Since $(x_1,f(x_1)),(x_2,f(x_2))\in\mathrm{Epi}(f)$
+
+$$\big(\lambda x_1+(1-\lambda)x_2,\ \lambda f(x_1)+(1-\lambda)f(x_2)\big)\in\mathrm{Epi}(f),$$
+$$\lambda f(x_1)+(1-\lambda)f(x_2) \ge f(\lambda x_1+(1-\lambda)x_2)$$. This follows from definition of the epigraph. Hence $f$ is convex.
+
+## Ex 2
+
+#### a)
+
+$f(x_1,x_2) = -\frac12\left(x_1^2+2ax_1x_2+x_2^2\right)$
+
+$$\nabla f(x) = \begin{pmatrix}-x_1-ax_2\\-ax_1-x_2\end{pmatrix}, \qquad Hf(x) = \begin{pmatrix}-1 & -a\\-a & -1\end{pmatrix}$$
+
+#### b)
+
+$Hf = -\begin{pmatrix}1 & a\\a & 1\end{pmatrix}$.
+
+$$
+\begin{gathered}
+\det \left(\begin{matrix}-1-\lambda &-a\\ -a&-1-\lambda \end{matrix}\right)=0 \\
+(-1-\lambda )^{2}-(-a)^{2}=0 \\
+(\lambda +1)^{2}-a^{2}=0 \\
+(\cdots) \\
+\lambda_1 = -(1+a), \qquad \lambda_2 = a-1
+\end{gathered}
+$$
+
+
+
+$f$ is concave iff $Hf$ is negative semidefinite, i.e. $\lambda_1, \lambda_2\le0$, i.e $a\ge-1$ and $a\le1$. Therefore $f$ is concave iff $-1\le a\le1$, $|a|\le1$.
+
+$f$ is convex iff $Hf$ is positive semidefinite, $\lambda_1, \lambda_2\ge0$. For that $a\le-1$ and $a\ge1$. This is not possible at the same time, therefore $Hf$ can never be positive semidefinite.
+
+#### c)
+
+Because $\nabla f(x) = \begin{pmatrix}-x_1-ax_2\\-ax_1-x_2\end{pmatrix}$ and $a=-1$
+
+We have $\nabla f(x)=0 \iff \pm x_1 \mp x_2=0 \iff x_1=x_2$
+
+$$f(x_1,x_2) = -\frac12(x_1^2-2x_1x_2+x_2^2) = -\frac12(x_1-x_2)^2 \le 0$$
+
+$f(x_1,x_2)\le 0$.$f(x_1,x_1)=0$. Every point on the line $x_1=x_2$ is a global maximum, but they are not strict, as along the line, the function maintains a constant value of $0$.
+
+## Ex 3
+
+$\sum_{i=1}^n p_i - 1 = 0$, $p_i>0$.
+
+$$L(p,\lambda) = -\sum_{i=1}^n p_i\ln p_i + \lambda\left(\sum_{i=1}^n p_i - 1\right)$$
+Because $\sum_{i=1}^n p_i = 1$,
+
+$$\frac{\partial L}{\partial p_i} =  - 1-\ln p_i + \lambda = 0 \;\Longrightarrow\; p_i = e^{\lambda-1} .$$
+
+The RHS does not depend on $i$, so all $p_i$ are equal. Because all $n$ probabilities are identical and must add up to 1, for each individual probability $p_i=\frac{1}{n}$.
+
+$$p_i = \frac1n, \qquad 1\le i\le n .$$
+
+To check maximum, $\partial^2 H/\partial p_i^2 = -1/p_i<0$ and $\partial^2H/\partial p_i\partial p_j=0$ for $i\ne j$, so $H(p)$ is diagonal negative definite, therefore strictly concave on $p_i>0$. The feasible set is convex, and a local max of a strictly concave function on a convex set is a unique global maximum.

@@ -1,0 +1,117 @@
+---
+title: "Week 1 - Group 7"
+subtitle: "Madalina Braghis, Anastasiya Konovalchuk, Richard Takacs"
+output: pdf_document
+header-includes:
+  # TODO: THESE HEADER-INCLUDES ARE ONLY FOR BLUE COLORING for readability
+  - \usepackage{xcolor}
+  - \let\oldsubsection\subsection \renewcommand{\subsection}[1]{\oldsubsection{\color{blue!70!black}#1}}
+  - \let\oldsubsubsection\subsubsection \renewcommand{\subsubsection}[1]{\oldsubsubsection{\color{blue!70!black}#1}}
+---
+
+
+## Ex. 1
+
+### a)
+
+$\mathcal{F}_1=\{\emptyset,\Omega\}$: yes, because $\emptyset^c=\Omega$, $\Omega^c=\emptyset$, and unions of these are $\in \mathcal{F}_1$.
+
+$\mathcal{F}_2=\{\emptyset,\{1,2\},\{3,4\},\Omega\}$: yes, because $\{1,2\}^c=\{3,4\}\in\mathcal{F}_2$, $\{3,4\}^c=\{1,2\}\in\mathcal{F}_2$, $\{1,2\}\cup\{3,4\}=\Omega\in\mathcal{F}_2$.
+
+$\mathcal{F}_3=\{\emptyset,\{1\},\{2,3,4\},\Omega\}$: yes, because $\{1\}^c=\{2,3,4\}\in\mathcal{F}_3$, $\{2,3,4\}^c=\{1\}\in\mathcal{F}_3$ , $\{1\}\cup\{2,3,4\}=\Omega\in\mathcal{F}_3$.
+
+$\mathcal{F}_4=\{\emptyset,\{1\},\{2\},\{3,4\},\Omega\}$: no, because $\{1\}\cup\{2\}=\{1,2\}\notin\mathcal{F}_4$, so $\mathcal{F}_4$ is not closed under unions. Similar issue occurs with $\{1\}\cup\{3, 4\}$ and $\{2\}\cup\{3, 4\}$.
+
+### b)
+
+Assuming the same $\Omega$ as the previous exercise.
+
+
+- $A \cap B$: $\{1,2\}\cap\{2,3\}=\{2\}$
+- $A \setminus B == \{1,2\}\cap\{2,3\}^c=\{1\}$
+- $B \setminus A == \{2,3\}\cap\{1,2\}^c=\{3\}$.
+- $(A \cup B)^c == (\{1,2\}\cup\{2,3\})^c=\{1,2,3\}^c=\{4\}$.
+
+Since the disjoint atoms are $\{1\}, \{2\}, \{3\},$ and $\{4\}$, taking all possible unions of these atoms (plus the empty union $\emptyset$) yields all $16$ subsets of $\Omega$.
+
+$$\sigma(\{\{1,2\},\{2,3\}\}) = 2^\Omega.$$
+
+$$\left\{ \emptyset, \{1\}, \{2\}, \{3\}, \{4\}, \{1, 2\}, \{1, 3\}, \{1, 4\}, \{2, 3\}, \{2, 4\}, \{3, 4\}, \{1, 2, 3\}, \{1, 2, 4\}, \{1, 3, 4\}, \{2, 3, 4\}, \{1, 2, 3, 4\} \right\}$$
+
+
+### c)
+
+$\mathcal{F}\cap\mathcal{G}$:
+
+1. $\Omega\in\mathcal{F}$ and $\Omega\in\mathcal{G}$, so $\Omega\in\mathcal{F}\cap\mathcal{G}$.
+2.If $A\in\mathcal{F}\cap\mathcal{G} \implies A\in\mathcal{F}, A\in\mathcal{G} \implies A^c\in\mathcal{F}, A^c\in\mathcal{G} \implies A^c\in\mathcal{F}\cap\mathcal{G}$.
+3. If $A_1,A_2,\dots A_n \in\mathcal{F}\cap\mathcal{G} \ \text{for} \ \forall n \geq 1$ then each $A_n \in \mathcal{F}, A_n \in \mathcal{G} \implies \bigcup_n A_n\in\mathcal{F}$ and $\bigcup_n A_n\in\mathcal{G}$, hence $\bigcup_n A_n\in\mathcal{F}\cap\mathcal{G}$.
+
+So it is a $\sigma$-algebra.
+
+$\mathcal{F}\cup\mathcal{G}$:
+
+Counterexample: let $\Omega=\{1,2,3,4\};\ \mathcal{F}=\sigma(\{1,2\})=\{\emptyset,\{1,2\},\{3,4\},\Omega\}; \ \mathcal{G}=\sigma(\{1,3\})=\{\emptyset,\{1,3\},\{2,4\},\Omega\}$.
+
+$\{1,2\},\{1,3\}\in\mathcal{F}\cup\mathcal{G}$ but $\{1,2\}\cup\{1,3\}=\{1,2,3\}\notin\mathcal{F}\cup\mathcal{G}$. This means it is not closed under unions.
+
+Thus it is not necessarily a $\sigma$-algebra.
+
+## Ex. 2
+
+### a)
+
+$X^{-1}(\{0\})=\{1,2\}$ and $X^{-1}(\{1\})=\{3,4\}$, so $\sigma(X)=\{\emptyset,\{1,2\},\{3,4\},\Omega\}=\mathcal{F}$. Hence $X$ is measurable w.r.t $\mathcal{F}$
+
+$Y^{-1}(\{0\})=\{1,3\} \notin \mathcal{F}$. $Y^{-1}(\{1\})=\{3,4\} \notin \mathcal{F}$. Hence $Y$ is not measurable as a map into $(\mathcal{F},\mathcal{B}(\mathbb{R}))$
+
+For $Z$, for any Borel set $B$, $Z^{-1}(B)$ is either $\emptyset$ or $\Omega$, and both belong to $\mathcal{F}$. Hence $Z$ is a random variable. This means,
+
+$Z^{-1}(B) = \{\omega \in \Omega : Z(\omega) \in B\} = \{\omega \in \Omega : 2 \in B\} = \begin{cases} \Omega & \text{if } 2 \in B, \\ \emptyset & \text{if } 2 \notin B. \end{cases}$
+
+
+### b)
+
+$\{X\le 0\}=\{1,2\}$, $\{Y>0\}=\{2,4\}$, $\{X=Z\}=\emptyset$
+
+$\{1,2\}\in\mathcal{F},\ \{2,4\}\notin\mathcal{F}, \ \emptyset\in\mathcal{F}$
+
+### c)
+
+## TODO
+
+### d)
+
+Let $X = c$ be constant. For any Borel set $B\in\mathcal{B}(\mathbb{R})$,
+$$
+X^{-1}(B) = \begin{cases} \Omega & c\in B \\ \emptyset & c\notin B. \end{cases}
+$$
+Since $\emptyset, \Omega \in \mathcal{F} \implies X^{-1}(B)\in\mathcal{F}$ for every Borel set $B$. Hence $X$ is measurable, i.e. every constant function is a random variable.
+
+## Ex. 3
+
+### a)
+
+$Y(b)=2b^2$ is a continuous polynomial. Continuous functions $\mathbb{R}\to\mathbb{R}$ are Borel measurable, so $Y$ is a random variable.
+
+### b)
+
+Since $Y(b)=Y(-b)$ for all $b$, for any set $A=Y^{-1}(B)\in\sigma(Y)$ 
+$$b\in A \iff Y(b)\in B \iff Y(-b)\in B \iff -b\in A$$. So for every set in $\sigma(Y)$ $A=-A$.
+
+Hence $\sigma(Y)$ is the collection of symmetric Borel sets:
+$$
+\sigma(Y) = \{A\in\mathcal{B} : A=-A\}.
+$$
+
+### c)
+
+Since $X(a)=X(-a)$ for all $a$, for $C\in\mathcal{B}(\mathbb{R})$ and $A=X^{-1}(C)$,
+$$
+a\in A \iff X(a)\in C \iff X(-a)\in C \iff -a\in A.
+$$
+Therefore $\sigma(X)\subseteq\{A\in\mathcal{B}:A=-A\}=\sigma(Y)$
+
+### d)
+
+## TODO
